@@ -1,40 +1,107 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Video Meet - WebRTC Video Conferencing App
+
+A Google Meet-like video conferencing application built with Next.js, WebRTC, and Socket.IO. Connect with friends and colleagues through secure peer-to-peer video calls.
+
+## Features
+
+- 🎥 **Real-time Video Conferencing** - Connect multiple participants in a single room
+- 🎤 **Audio Controls** - Mute/unmute your microphone
+- 📹 **Video Controls** - Turn your camera on/off
+- 🖥️ **Screen Sharing** - Share your screen with other participants
+- 🎨 **Modern UI** - Beautiful, responsive interface with Tailwind CSS
+- 🔒 **Peer-to-Peer** - Direct connections between participants using WebRTC
+- 📱 **Responsive Design** - Works on desktop and mobile devices
+
+## Tech Stack
+
+- **Next.js 16** - React framework
+- **TypeScript** - Type safety
+- **WebRTC** - Peer-to-peer video/audio communication
+- **Socket.IO** - Real-time signaling server
+- **Tailwind CSS** - Styling
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ or Bun
+- A modern browser with WebRTC support (Chrome, Firefox, Safari, Edge)
+
+### Installation
+
+1. Install dependencies:
 
 ```bash
-npm run dev
+bun install
 # or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Run the development server:
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+```bash
+bun dev
+# or
+npm run dev
+```
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+3. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+## How to Use
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Create a Meeting**: Click "Create New Meeting" to generate a new room
+2. **Join a Meeting**: Enter a room ID and click "Join Meeting"
+3. **Share Room ID**: Share the room ID with others to invite them
+4. **Controls**:
+   - 🎤 Toggle microphone (mute/unmute)
+   - 📹 Toggle camera (on/off)
+   - 🖥️ Share screen
+   - 📞 Leave call
 
-## Learn More
+## Architecture
 
-To learn more about Next.js, take a look at the following resources:
+- **Signaling Server** (`server.js`) - Handles WebSocket connections for WebRTC signaling
+- **WebRTC Hook** (`src/hooks/useWebRTC.ts`) - Manages peer connections and media streams
+- **Video Components** - Reusable components for video participants and controls
+- **Room Management** - Dynamic room creation and participant management
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+## WebRTC Flow
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. User joins a room via Socket.IO
+2. Signaling server notifies existing participants
+3. Peer connections are established between all participants
+4. Media streams (video/audio) are exchanged via WebRTC
+5. Participants can control their media and share screens
 
-## Deploy on Vercel
+## Browser Permissions
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The app requires the following browser permissions:
+- **Camera** - For video streaming
+- **Microphone** - For audio streaming
+- **Screen** - For screen sharing (optional)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+## Development
+
+The app uses a custom server (`server.js`) that combines Next.js with Socket.IO for WebRTC signaling. The server handles:
+- Room management
+- WebRTC offer/answer exchange
+- ICE candidate exchange
+- Participant join/leave events
+
+## Production Deployment
+
+For production, make sure to:
+1. Set up proper STUN/TURN servers for NAT traversal
+2. Use HTTPS (required for WebRTC in production)
+3. Configure environment variables if needed
+4. Deploy the custom server along with Next.js
+
+## Limitations
+
+- Currently uses free STUN servers (Google's public STUN)
+- For production, consider setting up your own TURN server for better connectivity
+- Maximum participants may be limited by browser/network capabilities
+
+## License
+
+MIT
